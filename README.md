@@ -9,10 +9,10 @@
 ![OpenZeppelin](https://img.shields.io/badge/OpenZeppelin-Contracts-4E5EE4?style=for-the-badge&logo=openzeppelin&logoColor=white)
 ![Chainlink](https://img.shields.io/badge/Chainlink-Oracles%20%26%20VRF-375BD2?style=for-the-badge&logo=chainlink&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)
-![Status](https://img.shields.io/badge/Progress-18%20%2F%2030%20Days-brightgreen?style=for-the-badge)
+![Status](https://img.shields.io/badge/Progress-26%20%2F%2030%20Days-brightgreen?style=for-the-badge)
 
 <p align="center">
-  A hands-on, progressive challenge building production-ready smart contracts from core Solidity fundamentals to advanced DeFi mechanics, tokenomics, access control, and state architecture.
+  A hands-on, progressive challenge building production-ready smart contracts from core Solidity fundamentals to advanced DeFi mechanics, tokenomics, access control, security patterns, and state architecture.
 </p>
 
 ---
@@ -37,7 +37,7 @@
 
 Welcome to **30 Days of Smart Contracts**! This repository tracks a progressive 30-day journey of mastering **Solidity** and **Web3 protocol development**. 
 
-Every contract is built with precision—starting from fundamental state storage to complex real-world decentralized protocols including **Time-Weighted Token Staking**, **Automated Faucets**, **Escrows**, **Access Controls**, **Subscription Payment Systems**, **Chainlink Price Feeds**, and **Chainlink VRF v2.5 Verifiable Lotteries**.
+Every contract is built with precision—starting from fundamental state storage to complex real-world decentralized protocols including **Time-Weighted Token Staking**, **Automated Faucets**, **ERC-721 NFTs & Marketplaces**, **DAO Governance & Multi-Sig Wallets**, **Chainlink Price Feeds & VRF v2.5 Verifiable Lotteries**, **Escrows**, **Proxy Upgradeability**, **Gas Optimization**, and **Reentrancy-Protected Vaults**.
 
 ---
 
@@ -46,8 +46,8 @@ Every contract is built with precision—starting from fundamental state storage
 | Component | Technology | Description |
 | :--- | :--- | :--- |
 | **Language** | **Solidity `^0.8.20` / `^0.8.24`** | Primary smart contract programming language |
-| **Standard** | **ERC-20** | Standardized fungible token interface |
-| **Security** | **OpenZeppelin Contracts** | Industry-standard secure contract libraries (`Ownable`, `Pausable`, `ReentrancyGuard`) |
+| **Standards** | **ERC-20 & ERC-721** | Standardized fungible and non-fungible (NFT) token interfaces |
+| **Security** | **OpenZeppelin Contracts** | Industry-standard secure contract libraries (`Ownable`, `Pausable`, `ReentrancyGuard`, `ERC721URIStorage`) |
 | **Oracles & VRF** | **Chainlink Contracts** | Decentralized Price Feeds (`AggregatorV3Interface`) & Verifiable Randomness (`VRFConsumerBaseV2Plus`) |
 | **Execution Environment** | **EVM (Ethereum Virtual Machine)** | Ethereum Mainnet, Testnets (Sepolia), L2s (Arbitrum, Optimism, Polygon) |
 | **Dev Tooling** | **Remix IDE / Hardhat / Foundry** | Smart contract compilation, testing, and deployment |
@@ -75,9 +75,17 @@ The table below catalogs the smart contracts included in this repository:
 | **13** | **Token Faucet** | [`Contract 13-TokenFaucet.sol`](./Contract%2013-TokenFaucet.sol) | `IERC20` Interface Interactions, Rate-Limiting Cooldowns (`1 hours`) | ⚡ Advanced |
 | **14** | **Simple Token Staking** | [`Contract 14-StakingContract.sol`](./Contract%2014-StakingContract.sol) | Time-Weighted Yield Calculations, Staking Balances & Rewards | ⚡ Advanced |
 | **15** | **Subscription Payment** | [`Contract 15-SubscriptionPaymentContract.sol`](./Contract%2015-SubscriptionPaymentContract.sol) | Recurring Web3 Payments, Expiry Math, Renewal Logic | ⚡ Advanced |
+| **16** | **ERC-721 NFT Contract** | [`Contract 16-ERC721NFTContract.sol`](./Contract%2016-ERC721NFTContract.sol) | OpenZeppelin `ERC721`, `Ownable`, `_safeMint`, Sequential Token IDs | 🌿 Intermediate |
+| **17** | **NFT Minting + Metadata** | [`Contract 17-NFT Minting+ Metadata.sol`](./Contract%2017-NFT%20Minting%2B%20Metadata.sol) | `ERC721URIStorage`, On-Chain `tokenURI` Metadata Binding, Owner-Gated Minting | 🌿 Intermediate |
+| **18** | **NFT Marketplace (Fixed Price)** | [`Contract 18-NFT Marketplace(fixed price).sol`](./Contract%2018-NFT%20Marketplace%28fixed%20price%29.sol) | `IERC721` Approvals, Fixed-Price Listings, Listing Cancellation, Atomic NFT Purchase | ⚡ Advanced |
+| **19** | **DAO Voting** | [`Contract 19-DAO Voting(proposal + vote).sol`](./Contract%2019-DAO%20Voting%28proposal%20%2B%20vote%29.sol) | On-Chain Proposals, Duplicate-Vote Prevention (`hasVoted`), Proposal Queries | 🌿 Intermediate |
+| **20** | **Multi-Sig Wallet** | [`Contract 20-MultiSigWallet.sol`](./Contract%2020-MultiSigWallet.sol) | M-of-N Owner Approvals, Transaction Submission, Quorum Execution | ⚡ Advanced |
 | **21** | **Price Feed Oracle (Chainlink)** | [`Contract 21 – Price Feed Oracle (Chainlink).sol`](./Contract%2021%20%E2%80%93%20Price%20Feed%20Oracle%20%28Chainlink%29.sol) | Multi-Asset Price Feeds, Decimals Normalization (18 decimals), Heartbeat & Stale Checks, Pausable | ⚡ Advanced |
 | **22** | **Lottery Contract (Randomness)** | [`Contract 22 – Lottery Contract (with randomness).sol`](./Contract%2022%20%E2%80%93%20Lottery%20Contract%20%28with%20randomness%29.sol) | Verifiable Randomness (Chainlink VRF v2.5), Round Lifecycle, Pull-Payment Pattern, Protocol Fees | ⚡ Advanced |
 | **23** | **Escrow with Dispute** | [`Contract 23-EscrowWithDispute.sol`](./Contract%2023-EscrowWithDispute.sol) | State Machine (`AWAITING_PAYMENT`, `DISPUTED`), Arbiter Dispute Resolution, Refund/Release Flows | ⚡ Advanced |
+| **24** | **Upgradeable Contract (Proxy Pattern)** | [`Contract 24-Upgradeable Contract (Proxy pattern)`](./Contract%2024-Upgradeable%20Contract%20%28Proxy%20pattern%29) | Storage-Aligned Logic Contracts (`LogicV1`, `LogicV2`), Upgradeable Business Logic | ⚡ Advanced |
+| **25** | **Gas Optimization Techniques** | [`Contract 25-Gas Optimization Techniques Contract.sol`](./Contract%2025-Gas%20Optimization%20Techniques%20Contract.sol) | `constant` & `immutable`, `calldata`, Storage Caching, `unchecked` Loop Increments | ⚡ Advanced |
+| **26** | **Reentrancy-Protected Vault** | [`Contract 26 – Reentrancy-Protected Vault.sol`](./Contract%2026%20%E2%80%93%20Reentrancy-Protected%20Vault.sol) | `ReentrancyGuard`, Checks-Effects-Interactions, Deposit-Only Pause, Forced-ETH Surplus Recovery | ⚡ Advanced |
 
 ---
 
@@ -94,7 +102,7 @@ The table below catalogs the smart contracts included in this repository:
 ### 💸 2. Native ETH & Token Economics
 - **Payable Receivers**: Accepting native Ether deposits safely in smart contracts.
 - **ERC-20 Standard**: Implementing standard token transfers, allowances, and third-party delegated spending (`transferFrom`).
-- **Interface Abstractions**: Interacting dynamically with deployed tokens via standard interfaces (`IERC20`).
+- **Interface Abstractions**: Interacting dynamically with deployed tokens via standard interfaces (`IERC20`, `IERC721`).
 
 ### ⏳ 3. Time-Lock & Yield Mechanics
 - **Timestamp Validation**: Utilizing `block.timestamp` to lock funds and set strict campaign deadlines.
@@ -102,7 +110,7 @@ The table below catalogs the smart contracts included in this repository:
 - **Cooldown Rate-Limiting**: Enforcing claiming delays in faucets to mitigate abuse.
 
 ### 📡 4. EVM Events & Off-Chain Indexing
-- **Indexed Logging**: Emitting EVM events (`Deposit`, `Withdraw`, `MessageLogged`, `TicketPurchased`, `WinnerSelected`) with `indexed` parameters for seamless integration with off-chain indexers like The Graph.
+- **Indexed Logging**: Emitting EVM events (`Deposit`, `Withdraw`, `MessageLogged`, `TicketPurchased`, `WinnerSelected`, `Deposited`, `Withdrawn`) with `indexed` parameters for seamless integration with off-chain indexers like The Graph.
 
 ### ⚖️ 5. State Machines & Multi-Party Arbitration
 - **State Transition Management**: Utilizing explicit `enum` states (`AWAITING_PAYMENT`, `AWAITING_DELIVERY`, `DISPUTED`, `COMPLETE`, `REFUNDED`) to restrict operations and manage contract lifecycle.
@@ -118,32 +126,52 @@ The table below catalogs the smart contracts included in this repository:
 - **Two-Step Randomness Workflow**: Requesting random words in `requestWinner` and asynchronous callback verification in `fulfillRandomWords`.
 - **Pull Over Push (Withdrawal Pattern)**: Implementing `pendingWithdrawals` with `ReentrancyGuard` to prevent denial-of-service (DoS) during prize distribution and fee transfers.
 
+### 🖼️ 8. NFTs, Marketplaces & Governance
+- **ERC-721 & Metadata**: Safe NFT minting (`_safeMint`) and URI metadata attachment via `ERC721URIStorage`.
+- **Fixed-Price NFT Marketplace**: Trustless listing, approval verification (`getApproved`), atomic ETH-for-NFT settlement, and cancellation.
+- **DAO & Multi-Sig Coordination**: On-chain proposal voting with duplicate-vote guards and M-of-N multi-signature transaction approvals.
+
+### 🔒 9. Reentrancy Defense, Upgradeability & Gas Optimization
+- **Defense-in-Depth Reentrancy Protection**: Combining OpenZeppelin `ReentrancyGuard` (`nonReentrant`) with strict **Checks-Effects-Interactions** ordering and low-level `.call{value: ...}("")` handling.
+- **Liability-Safe Accounting**: Separating user liabilities (`totalDeposits`) from forced ETH balances to allow safe surplus recovery (`recoverSurplus`) and keeping withdrawals open even when deposits are paused.
+- **Proxy Upgradeability & Gas Efficiency**: Preserving storage layout across `LogicV1`/`LogicV2` upgrades and reducing gas via `constant`, `immutable`, `calldata`, storage caching, and `unchecked` increments.
+
 ---
 
 ## 📂 Repository Structure
 
 ```text
 30-Days-of-Smart-Contracts/
-├── Contract 1-HelloWorld.sol              # Day 01: Basics & State Variables
-├── Contract 2 - CounterContract.sol       # Day 02: State Mutation
-├── Contract 3-SimpleStorage.sol           # Day 03: Structs & Mappings
-├── Contract 4-EtherWallet.sol             # Day 04: Native ETH Management
-├── Contract 5-OwnableContract.sol         # Day 05: Ownership Modifiers
-├── Contract 6-SimpleVotingContract.sol    # Day 06: Mappings & Voting Logic
-├── Contract 7-TimeLockedWallet.sol        # Day 07: Timelocks & Timestamps
-├── Contract 8-EscrowContract.sol          # Day 08: 3-Party Escrow Protocol
-├── Contract 9 – CrowdFundingContract.sol  # Day 09: Crowdfunding & Refunds
-├── Contract 10-EventLoggerContract.sol    # Day 10: EVM Events & Indexing
-├── Contract 11- ERC20 token.sol           # Day 11: Custom ERC-20 Standard
-├── Contract 12-ERC20 part2.sol            # Day 12: OpenZeppelin ERC-20 Standard
-├── Contract 13-TokenFaucet.sol            # Day 13: Rate-Limited ERC-20 Faucet
-├── Contract 14-StakingContract.sol        # Day 14: Yield Staking Engine
-├── Contract 15-SubscriptionPaymentContract.sol # Day 15: Subscription Manager
-├── Contract 21 – Price Feed Oracle (Chainlink).sol # Day 21: Multi-Asset Oracle & Normalization
+├── Contract 1-HelloWorld.sol                           # Day 01: Basics & State Variables
+├── Contract 2 - CounterContract.sol                    # Day 02: State Mutation
+├── Contract 3-SimpleStorage.sol                        # Day 03: Structs & Mappings
+├── Contract 4-EtherWallet.sol                          # Day 04: Native ETH Management
+├── Contract 5-OwnableContract.sol                      # Day 05: Ownership Modifiers
+├── Contract 6-SimpleVotingContract.sol                 # Day 06: Mappings & Voting Logic
+├── Contract 7-TimeLockedWallet.sol                     # Day 07: Timelocks & Timestamps
+├── Contract 8-EscrowContract.sol                       # Day 08: 3-Party Escrow Protocol
+├── Contract 9 – CrowdFundingContract.sol               # Day 09: Crowdfunding & Refunds
+├── Contract 10-EventLoggerContract.sol                 # Day 10: EVM Events & Indexing
+├── Contract 11- ERC20 token.sol                        # Day 11: Custom ERC-20 Standard
+├── Contract 12-ERC20 part2.sol                         # Day 12: OpenZeppelin ERC-20 Standard
+├── Contract 13-TokenFaucet.sol                         # Day 13: Rate-Limited ERC-20 Faucet
+├── Contract 14-StakingContract.sol                     # Day 14: Yield Staking Engine
+├── Contract 15-SubscriptionPaymentContract.sol         # Day 15: Subscription Manager
+├── Contract 16-ERC721NFTContract.sol                   # Day 16: ERC-721 NFT Collection
+├── Contract 17-NFT Minting+ Metadata.sol               # Day 17: ERC-721 URI Metadata Minting
+├── Contract 18-NFT Marketplace(fixed price).sol        # Day 18: Fixed-Price NFT Marketplace
+├── Contract 19-DAO Voting(proposal + vote).sol         # Day 19: DAO Proposals & Voting
+├── Contract 20-MultiSigWallet.sol                      # Day 20: M-of-N Multi-Sig Wallet
+├── Contract 21 – Price Feed Oracle (Chainlink).sol     # Day 21: Multi-Asset Oracle & Normalization
 ├── Contract 22 – Lottery Contract (with randomness).sol # Day 22: VRF v2.5 Verifiable Lottery
-├── Contract 23-EscrowWithDispute.sol      # Day 23: Escrow with Dispute Resolution
-├── LICENSE                                # MIT License
-└── README.md                              # Project Documentation
+├── Contract 23-EscrowWithDispute.sol                   # Day 23: Escrow with Dispute Resolution
+├── Contract 24-Upgradeable Contract (Proxy pattern)/   # Day 24: Proxy Logic Upgradeability
+│   ├── Logic V1.sol
+│   └── UpdatedLogic(V2).sol
+├── Contract 25-Gas Optimization Techniques Contract.sol # Day 25: Gas Optimization Patterns
+├── Contract 26 – Reentrancy-Protected Vault.sol        # Day 26: Reentrancy-Protected ETH Vault
+├── LICENSE                                             # MIT License
+└── README.md                                           # Project Documentation
 ```
 
 ---
@@ -189,11 +217,18 @@ forge build
 - [x] **Day 13**: Token Faucet
 - [x] **Day 14**: Token Staking Contract
 - [x] **Day 15**: Subscription Payment Contract
-- [ ] **Days 16–20**: *In Progress / Coming Soon* 🚀
+- [x] **Day 16**: ERC-721 NFT Contract
+- [x] **Day 17**: NFT Minting + Metadata
+- [x] **Day 18**: NFT Marketplace (Fixed Price)
+- [x] **Day 19**: DAO Voting (Proposal + Vote)
+- [x] **Day 20**: Multi-Sig Wallet
 - [x] **Day 21**: Price Feed Oracle (Chainlink)
 - [x] **Day 22**: Lottery Contract (with randomness)
 - [x] **Day 23**: Escrow with Dispute Resolution
-- [ ] **Days 24–30**: *In Progress / Coming Soon* 🚀
+- [x] **Day 24**: Upgradeable Contract (Proxy Pattern)
+- [x] **Day 25**: Gas Optimization Techniques
+- [x] **Day 26**: Reentrancy-Protected Vault
+- [ ] **Days 27–30**: *In Progress / Coming Soon* 🚀
 
 ---
 
