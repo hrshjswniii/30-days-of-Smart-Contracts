@@ -9,7 +9,7 @@
 ![OpenZeppelin](https://img.shields.io/badge/OpenZeppelin-Contracts-4E5EE4?style=for-the-badge&logo=openzeppelin&logoColor=white)
 ![Chainlink](https://img.shields.io/badge/Chainlink-Oracles%20%26%20VRF-375BD2?style=for-the-badge&logo=chainlink&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)
-![Status](https://img.shields.io/badge/Progress-26%20%2F%2030%20Days-brightgreen?style=for-the-badge)
+![Status](https://img.shields.io/badge/Progress-28%20%2F%2030%20Days-brightgreen?style=for-the-badge)
 
 <p align="center">
   A hands-on, progressive challenge building production-ready smart contracts from core Solidity fundamentals to advanced DeFi mechanics, tokenomics, access control, security patterns, and state architecture.
@@ -37,7 +37,7 @@
 
 Welcome to **30 Days of Smart Contracts**! This repository tracks a progressive 30-day journey of mastering **Solidity** and **Web3 protocol development**. 
 
-Every contract is built with precision—starting from fundamental state storage to complex real-world decentralized protocols including **Time-Weighted Token Staking**, **Automated Faucets**, **ERC-721 NFTs & Marketplaces**, **DAO Governance & Multi-Sig Wallets**, **Chainlink Price Feeds & VRF v2.5 Verifiable Lotteries**, **Escrows**, **Proxy Upgradeability**, **Gas Optimization**, and **Reentrancy-Protected Vaults**.
+Every contract is built with precision—starting from fundamental state storage to complex real-world decentralized protocols including **Time-Weighted Token Staking**, **Automated Faucets**, **ERC-721 NFTs & Marketplaces**, **DAO Governance & Multi-Sig Wallets**, **Chainlink Price Feeds & VRF v2.5 Verifiable Lotteries**, **Escrows**, **Proxy Upgradeability**, **Gas Optimization**, **Reentrancy-Protected Vaults**, **Collateralized Lending & Borrowing**, and **ERC-20 Yield Farming**.
 
 ---
 
@@ -47,7 +47,7 @@ Every contract is built with precision—starting from fundamental state storage
 | :--- | :--- | :--- |
 | **Language** | **Solidity `^0.8.20` / `^0.8.24`** | Primary smart contract programming language |
 | **Standards** | **ERC-20 & ERC-721** | Standardized fungible and non-fungible (NFT) token interfaces |
-| **Security** | **OpenZeppelin Contracts** | Industry-standard secure contract libraries (`Ownable`, `Pausable`, `ReentrancyGuard`, `ERC721URIStorage`) |
+| **Security** | **OpenZeppelin Contracts** | Industry-standard secure contract libraries (`Ownable`, `Pausable`, `ReentrancyGuard`, `SafeERC20`, `Math`, `ERC721URIStorage`) |
 | **Oracles & VRF** | **Chainlink Contracts** | Decentralized Price Feeds (`AggregatorV3Interface`) & Verifiable Randomness (`VRFConsumerBaseV2Plus`) |
 | **Execution Environment** | **EVM (Ethereum Virtual Machine)** | Ethereum Mainnet, Testnets (Sepolia), L2s (Arbitrum, Optimism, Polygon) |
 | **Dev Tooling** | **Remix IDE / Hardhat / Foundry** | Smart contract compilation, testing, and deployment |
@@ -86,6 +86,8 @@ The table below catalogs the smart contracts included in this repository:
 | **24** | **Upgradeable Contract (Proxy Pattern)** | [`Contract 24-Upgradeable Contract (Proxy pattern)`](./Contract%2024-Upgradeable%20Contract%20%28Proxy%20pattern%29) | Storage-Aligned Logic Contracts (`LogicV1`, `LogicV2`), Upgradeable Business Logic | ⚡ Advanced |
 | **25** | **Gas Optimization Techniques** | [`Contract 25-Gas Optimization Techniques Contract.sol`](./Contract%2025-Gas%20Optimization%20Techniques%20Contract.sol) | `constant` & `immutable`, `calldata`, Storage Caching, `unchecked` Loop Increments | ⚡ Advanced |
 | **26** | **Reentrancy-Protected Vault** | [`Contract 26 – Reentrancy-Protected Vault.sol`](./Contract%2026%20%E2%80%93%20Reentrancy-Protected%20Vault.sol) | `ReentrancyGuard`, Checks-Effects-Interactions, Deposit-Only Pause, Forced-ETH Surplus Recovery | ⚡ Advanced |
+| **27** | **Lending & Borrowing (Basic DeFi)** | [`Contract 27 – Lending & Borrowing (basic DeFi).sol`](./Contract%2027%20%E2%80%93%20Lending%20%26%20Borrowing%20%28basic%20DeFi%29.sol) | Collateralized Debt, RAY Borrow Index Accrual, LTV & Health Factor, Bonus Liquidations | ⚡ Advanced |
+| **28** | **Yield Farming Contract** | [`Contract 28 – Yield Farming Contract.sol`](./Contract%2028%20%E2%80%93%20Yield%20Farming%20Contract.sol) | Reward-Per-Token Emissions, Dynamic Reward Schedules, `exit` & `emergencyWithdraw` | ⚡ Advanced |
 
 ---
 
@@ -136,6 +138,10 @@ The table below catalogs the smart contracts included in this repository:
 - **Liability-Safe Accounting**: Separating user liabilities (`totalDeposits`) from forced ETH balances to allow safe surplus recovery (`recoverSurplus`) and keeping withdrawals open even when deposits are paused.
 - **Proxy Upgradeability & Gas Efficiency**: Preserving storage layout across `LogicV1`/`LogicV2` upgrades and reducing gas via `constant`, `immutable`, `calldata`, storage caching, and `unchecked` increments.
 
+### 🌾 10. DeFi Lending Markets & Yield Farming
+- **Collateralized Lending & Liquidations**: Share-based lending pools (`supply`/`withdrawSupply`), RAY-scaled global `borrowIndex` interest accrual, oracle-priced LTV and health factor checks (`getHealthFactor`), and bonus-incentivized liquidations (`liquidate`).
+- **Time-Based Yield Farming**: Reward-per-token emission accounting (`rewardPerTokenStored`), dynamic period funding with leftover reward rollovers (`notifyRewardAmount`), combined `exit` claims, reward-forfeiting `emergencyWithdraw`, and unrelated token recovery (`recoverToken`).
+
 ---
 
 ## 📂 Repository Structure
@@ -170,6 +176,8 @@ The table below catalogs the smart contracts included in this repository:
 │   └── UpdatedLogic(V2).sol
 ├── Contract 25-Gas Optimization Techniques Contract.sol # Day 25: Gas Optimization Patterns
 ├── Contract 26 – Reentrancy-Protected Vault.sol        # Day 26: Reentrancy-Protected ETH Vault
+├── Contract 27 – Lending & Borrowing (basic DeFi).sol  # Day 27: Collateralized Lending Market
+├── Contract 28 – Yield Farming Contract.sol            # Day 28: ERC-20 Yield Farming Pool
 ├── LICENSE                                             # MIT License
 └── README.md                                           # Project Documentation
 ```
@@ -228,7 +236,9 @@ forge build
 - [x] **Day 24**: Upgradeable Contract (Proxy Pattern)
 - [x] **Day 25**: Gas Optimization Techniques
 - [x] **Day 26**: Reentrancy-Protected Vault
-- [ ] **Days 27–30**: *In Progress / Coming Soon* 🚀
+- [x] **Day 27**: Lending & Borrowing (Basic DeFi)
+- [x] **Day 28**: Yield Farming Contract
+- [ ] **Days 29–30**: *In Progress / Coming Soon* 🚀
 
 ---
 
