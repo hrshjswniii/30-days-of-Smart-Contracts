@@ -9,7 +9,7 @@
 ![OpenZeppelin](https://img.shields.io/badge/OpenZeppelin-Contracts-4E5EE4?style=for-the-badge&logo=openzeppelin&logoColor=white)
 ![Chainlink](https://img.shields.io/badge/Chainlink-Oracles%20%26%20VRF-375BD2?style=for-the-badge&logo=chainlink&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)
-![Status](https://img.shields.io/badge/Progress-28%20%2F%2030%20Days-brightgreen?style=for-the-badge)
+![Status](https://img.shields.io/badge/Progress-29%20%2F%2030%20Days-brightgreen?style=for-the-badge)
 
 <p align="center">
   A hands-on, progressive challenge building production-ready smart contracts from core Solidity fundamentals to advanced DeFi mechanics, tokenomics, access control, security patterns, and state architecture.
@@ -37,7 +37,7 @@
 
 Welcome to **30 Days of Smart Contracts**! This repository tracks a progressive 30-day journey of mastering **Solidity** and **Web3 protocol development**. 
 
-Every contract is built with precision—starting from fundamental state storage to complex real-world decentralized protocols including **Time-Weighted Token Staking**, **Automated Faucets**, **ERC-721 NFTs & Marketplaces**, **DAO Governance & Multi-Sig Wallets**, **Chainlink Price Feeds & VRF v2.5 Verifiable Lotteries**, **Escrows**, **Proxy Upgradeability**, **Gas Optimization**, **Reentrancy-Protected Vaults**, **Collateralized Lending & Borrowing**, and **ERC-20 Yield Farming**.
+Every contract is built with precision—starting from fundamental state storage to complex real-world decentralized protocols including **Time-Weighted Token Staking**, **Automated Faucets**, **ERC-721 NFTs & Marketplaces**, **DAO Governance & Multi-Sig Wallets**, **Chainlink Price Feeds & VRF v2.5 Verifiable Lotteries**, **Escrows**, **Proxy Upgradeability**, **Gas Optimization**, **Reentrancy-Protected Vaults**, **Collateralized Lending & Borrowing**, **ERC-20 Yield Farming**, and **ERC-3156 Atomic Flash Loans**.
 
 ---
 
@@ -88,6 +88,7 @@ The table below catalogs the smart contracts included in this repository:
 | **26** | **Reentrancy-Protected Vault** | [`Contract 26 – Reentrancy-Protected Vault.sol`](./Contract%2026%20%E2%80%93%20Reentrancy-Protected%20Vault.sol) | `ReentrancyGuard`, Checks-Effects-Interactions, Deposit-Only Pause, Forced-ETH Surplus Recovery | ⚡ Advanced |
 | **27** | **Lending & Borrowing (Basic DeFi)** | [`Contract 27 – Lending & Borrowing (basic DeFi).sol`](./Contract%2027%20%E2%80%93%20Lending%20%26%20Borrowing%20%28basic%20DeFi%29.sol) | Collateralized Debt, RAY Borrow Index Accrual, LTV & Health Factor, Bonus Liquidations | ⚡ Advanced |
 | **28** | **Yield Farming Contract** | [`Contract 28 – Yield Farming Contract.sol`](./Contract%2028%20%E2%80%93%20Yield%20Farming%20Contract.sol) | Reward-Per-Token Emissions, Dynamic Reward Schedules, `exit` & `emergencyWithdraw` | ⚡ Advanced |
+| **29** | **Flash Loan Concept Contract** | [`Contract 29 – Flash Loan Concept Contract`](./Contract%2029%20%E2%80%93%20Flash%20Loan%20Concept%20Contract) | ERC-3156-Style Atomic Flash Loans (`FlashLoanProvider`, `FlashLoanReceiver`), Callback Verification & Fee Collection | ⚡ Advanced |
 
 ---
 
@@ -138,9 +139,10 @@ The table below catalogs the smart contracts included in this repository:
 - **Liability-Safe Accounting**: Separating user liabilities (`totalDeposits`) from forced ETH balances to allow safe surplus recovery (`recoverSurplus`) and keeping withdrawals open even when deposits are paused.
 - **Proxy Upgradeability & Gas Efficiency**: Preserving storage layout across `LogicV1`/`LogicV2` upgrades and reducing gas via `constant`, `immutable`, `calldata`, storage caching, and `unchecked` increments.
 
-### 🌾 10. DeFi Lending Markets & Yield Farming
+### 🌾 10. DeFi Lending Markets, Yield Farming & Flash Loans
 - **Collateralized Lending & Liquidations**: Share-based lending pools (`supply`/`withdrawSupply`), RAY-scaled global `borrowIndex` interest accrual, oracle-priced LTV and health factor checks (`getHealthFactor`), and bonus-incentivized liquidations (`liquidate`).
 - **Time-Based Yield Farming**: Reward-per-token emission accounting (`rewardPerTokenStored`), dynamic period funding with leftover reward rollovers (`notifyRewardAmount`), combined `exit` claims, reward-forfeiting `emergencyWithdraw`, and unrelated token recovery (`recoverToken`).
+- **Atomic Flash Loans (ERC-3156 Pattern)**: Uncollateralized single-transaction liquidity via `FlashLoanProvider` and `FlashLoanReceiver`, featuring `onFlashLoan` callback execution, `CALLBACK_SUCCESS` hash validation, ceiling-rounded fee calculation (`flashFee`), and balance-verified principal + fee repayment.
 
 ---
 
@@ -178,6 +180,9 @@ The table below catalogs the smart contracts included in this repository:
 ├── Contract 26 – Reentrancy-Protected Vault.sol        # Day 26: Reentrancy-Protected ETH Vault
 ├── Contract 27 – Lending & Borrowing (basic DeFi).sol  # Day 27: Collateralized Lending Market
 ├── Contract 28 – Yield Farming Contract.sol            # Day 28: ERC-20 Yield Farming Pool
+├── Contract 29 – Flash Loan Concept Contract/        # Day 29: Atomic Flash Loans (ERC-3156)
+│   ├── FlashLoanProvider.sol
+│   └── FlashLoanReceiver.sol
 ├── LICENSE                                             # MIT License
 └── README.md                                           # Project Documentation
 ```
@@ -238,7 +243,8 @@ forge build
 - [x] **Day 26**: Reentrancy-Protected Vault
 - [x] **Day 27**: Lending & Borrowing (Basic DeFi)
 - [x] **Day 28**: Yield Farming Contract
-- [ ] **Days 29–30**: *In Progress / Coming Soon* 🚀
+- [x] **Day 29**: Flash Loan Concept Contract
+- [ ] **Day 30**: *In Progress / Coming Soon* 🚀
 
 ---
 
